@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#527b55">
+<title>Crossingueros</title>
+<style>
+:root{--forest:#315b3d;--leaf:#638d61;--mint:#e8f1df;--cream:#fffaf0;--paper:#fffef9;--ink:#304237;--muted:#758276;--line:#e4e8d9;--sun:#f2d47d;--coral:#d77d69;--blue:#dfeaf0}
+*{box-sizing:border-box}body{margin:0;background:#f0f3e8;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#3e704b,#86a875);color:#fff;padding:24px 18px 30px;border-radius:0 0 30px 30px}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:#ffffff12}header:before{width:230px;height:230px;right:-60px;top:-115px}header:after{width:140px;height:140px;left:-65px;bottom:-80px}
+.top{position:relative;z-index:1;max-width:780px;margin:auto}.brandline{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:18px;background:#ffffff25;display:grid;place-items:center;font-size:30px;border:1px solid #ffffff45}h1{font-size:29px;letter-spacing:-.7px;margin:0}header p{margin:7px 0 0;color:#f0f7e9;max-width:510px}.stats{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}.stat{background:#ffffff20;border:1px solid #ffffff30;border-radius:14px;padding:8px 12px;font-size:12px}.stat b{display:block;font-size:17px}
+main{max-width:780px;margin:18px auto;padding:0 14px 40px}.demo{background:#fff2cf;border:1px solid #eadcae;border-radius:14px;padding:11px 13px;font-size:12px;margin-bottom:14px;color:#6f5b2b}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}.tab{border:1px solid var(--line);border-radius:14px;padding:11px 5px;background:#e8eee1;color:var(--forest);font-weight:750;font-size:13px}.tab.active{background:var(--forest);color:white;border-color:var(--forest);box-shadow:0 4px 10px #315b3d22}
+.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:0 4px 14px #344c3509;margin-bottom:13px}
+h2{font-size:19px;margin:0 0 4px;letter-spacing:-.2px}.sub{color:var(--muted);font-size:13px;margin:0 0 13px}
+label{display:block;font-size:12px;font-weight:800;color:#647465;margin:12px 0 5px}input,textarea,select{width:100%;border:1px solid #dce3d6;border-radius:12px;padding:12px;background:white;color:var(--ink);font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--leaf);box-shadow:0 0 0 3px #789e7020}textarea{min-height:84px;resize:vertical}
+button{border:0;border-radius:12px;padding:11px 14px;font:750 13px system-ui;cursor:pointer;background:var(--leaf);color:white;transition:.15s}button:active{transform:scale(.98)}.secondary{background:#e8efe3;color:var(--forest)}.danger{background:#f8e8e3;color:#995849}.gold{background:#f7efcf;color:#80621c}.blue{background:#e6edf3;color:#4d687d}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#edf2e8;color:var(--forest);font-size:11px;font-weight:850}.pill.pending{background:#fff1cf;color:#80621c}.pill.claimed{background:#e8eafa;color:#4f5890}.pill.done{background:#e3f2e4;color:#3e7044}.pill.rejected{background:#f8e6e2;color:#99554d}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.card h3{margin:10px 0 3px;font-size:17px}.card p{margin:5px 0}.meta{font-size:12px;color:var(--muted)}.reward{color:#8a6b22;font-weight:750;font-size:13px}.empty{text-align:center;padding:27px 15px;color:var(--muted)}.empty .emoji{font-size:30px;margin-bottom:5px}.hidden{display:none!important}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.count{background:#e8efe3;color:var(--forest);font-size:12px;font-weight:800;border-radius:999px;padding:5px 9px}
+.hero-note{background:linear-gradient(110deg,#eef4e8,#fff8e6);border:1px solid #e3e8d8;border-radius:16px;padding:13px;margin-bottom:14px;display:flex;gap:10px;align-items:center}.hero-note .emoji{font-size:25px}.hero-note b{display:block;font-size:13px}.hero-note span{display:block;font-size:12px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+@media(min-width:600px){header{padding-top:30px}.tabs{display:flex}.tab{min-width:145px;padding:12px 17px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="brandline"><div class="logo">🍃</div><div><h1>Crossingueros</h1><div style="font-size:12px;color:#e8f2e2;font-weight:700;letter-spacing:.5px">EL MERCADILLO DE TU ISLA</div></div></div>
+<p>Encargos, bayas e intercambios entre jugadores de Animal Crossing.</p>
+<div class="stats"><div class="stat"><b id="statTotal">0</b>encargos publicados</div><div class="stat"><b id="statOpen">0</b>disponibles</div><div class="stat"><b id="statDone">0</b>completados</div></div>
+</div></header>
+<main>
+
+<nav class="tabs">
+<button class="tab active" data-tab="board">📋 Tablón</button>
+<button class="tab" data-tab="new">➕ Crear encargo</button>
+<button class="tab" data-tab="admin">🛠️ Gestión</button>
+</nav>
+<section id="board">
+<div class="hero-note"><div class="emoji">🪙</div><div><b>¿Buscas bayas u objetos?</b><span>Explora los encargos y reclama uno para echar una mano.</span></div></div>
+<div class="sectionhead"><h2>Encargos de la comunidad</h2><select id="filter" style="width:auto;padding:8px 10px;font-size:12px"><option value="open">Disponibles</option><option value="all">Todos</option><option value="claimed">Reclamados</option><option value="done">Completados</option></select></div>
+<div id="list"></div>
+</section>
+<section id="new" class="hidden">
+<div class="panel"><h2>📮 Publicar un encargo</h2><p class="sub">Cuéntale a la comunidad qué necesitas.</p>
+<form id="requestForm">
+<label for="who">Tu nombre o apodo *</label><input id="who" maxlength="30" placeholder="Ej. Islero23" required>
+<label for="title">¿Qué necesitas? *</label><input id="title" maxlength="65" placeholder="Ej. 1.000.000 de bayas" required>
+<label for="details">Detalles del encargo</label><textarea id="details" maxlength="300" placeholder="Cantidad, objetos concretos, cuándo puedes quedar..."></textarea>
+<label for="reward">¿Ofreces algo a cambio?</label><input id="reward" maxlength="70" placeholder="Ej. 20.000 bayas, materiales o intercambio">
+<div class="actions"><button type="submit">🌱 Enviar encargo</button></div>
+<p class="muted">Tu solicitud aparecerá como pendiente hasta que la administración la apruebe.</p>
+</form></div>
+</section>
+<section id="admin" class="hidden">
+<div class="panel"><h2>🛠️ Gestión de encargos</h2><p class="sub">Zona reservada al propietario: aquí se aprueban, rechazan y completan los encargos. La protección real se añadirá al conectar el sistema de usuarios y la base de datos.</p><div id="adminList"></div></div>
+</section>
+<footer>Crossingueros · Proyecto de fans, no oficial ni afiliado a Nintendo o Animal Crossing.</footer>
+</main>
+<script>
+const KEY='crossingueros-demo-v2';let jobs=JSON.parse(localStorage.getItem(KEY)||'[]');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(jobs));render()}
+function statusText(s){return {pending:'Pendiente de aprobación',approved:'Disponible',claimed:'Reclamado',done:'Completado',rejected:'Rechazado'}[s]||s}
+function card(j,admin=false){
+ const el=document.createElement('article');el.className='card';
+ const badge=j.status==='claimed'?'claimed':j.status==='done'?'done':j.status==='rejected'?'rejected':j.status==='approved'?'':'pending';
+ el.innerHTML=`<div class="row"><span class="pill ${badge}">${statusText(j.status)}</span><span class="meta">ENCARGO #${j.id}</span></div><h3></h3><p class="meta"></p><p class="details"></p><p class="reward"></p><p class="meta claimant"></p><div class="actions"></div>`;
+ el.querySelector('h3').textContent=j.title;
+ el.querySelectorAll('.meta')[1].textContent='Publicado por '+j.who+' · '+new Date(j.created).toLocaleDateString('es-ES');
+ el.querySelector('.details').textContent=j.details||'Sin detalles adicionales.';
+ el.querySelector('.reward').textContent=j.reward?'🎁 A cambio: '+j.reward:'';
+ el.querySelector('.claimant').textContent=j.claimant?'🙋 Reclamado por: '+j.claimant:'';
+ const a=el.querySelector('.actions');
+ const add=(label,cls,fn)=>{let b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;a.append(b)};
+ if(admin){
+  if(j.status==='pending'){add('✓ Aprobar','',()=>change(j.id,{status:'approved'}));add('Rechazar','danger',()=>change(j.id,{status:'rejected'}))}
+  if(j.status==='approved')add('Volver a pendiente','secondary',()=>change(j.id,{status:'pending'}));
+  if(j.status==='claimed')add('Marcar completado','gold',()=>change(j.id,{status:'done'}));
+  if(j.status==='done'||j.status==='rejected')add('Eliminar','danger',()=>{if(confirm('¿Eliminar este encargo de la demo?')){jobs=jobs.filter(x=>x.id!==j.id);save()}});
+ }else{
+  // En el tablón público los jugadores solo consultan los encargos.
+ }
+ return el;
+}
+function change(id,patch){jobs=jobs.map(j=>j.id===id?{...j,...patch}:j);save()}
+function render(){
+ $('statTotal').textContent=jobs.length;$('statOpen').textContent=jobs.filter(j=>j.status==='approved').length;$('statDone').textContent=jobs.filter(j=>j.status==='done').length;
+ const filter=$('filter').value,list=$('list');list.innerHTML='';
+ let visible=jobs.filter(j=>filter==='all'||(filter==='open'?['pending','approved'].includes(j.status):j.status===filter));
+ if(!visible.length)list.innerHTML='<div class="panel empty"><div class="emoji">🌼</div><b>No hay encargos por aquí todavía</b><div class="muted">Cuando alguien publique uno, aparecerá en este tablón.</div></div>';
+ visible.slice().reverse().forEach(j=>list.append(card(j)));
+ const admin=$('adminList');admin.innerHTML='';
+ if(!jobs.length)admin.innerHTML='<div class="empty">Todavía no se ha publicado ningún encargo.</div>';
+ jobs.slice().reverse().forEach(j=>admin.append(card(j,true)));
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['board','new','admin'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));});
+$('filter').onchange=render;
+$('requestForm').onsubmit=e=>{e.preventDefault();jobs.push({id:String(Date.now()).slice(-7),who:$('who').value.trim(),title:$('title').value.trim(),details:$('details').value.trim(),reward:$('reward').value.trim(),status:'pending',claimant:'',created:Date.now()});e.target.reset();document.querySelector('[data-tab="board"]').click();$('filter').value='open';render()};
+render();
+</script>
+</body></html>
