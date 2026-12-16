@@ -1,0 +1,13 @@
+{
+  "id": "/Crosingueross/",
+  "name": "Crossingueros",
+  "short_name": "Crossingueros",
+  "description": "Comunidad de Animal Crossing para publicar encargos, intercambiar objetos y compartir bayas.",
+  "lang": "es",
+  "start_url": "/Crosingueross/crossingueros_para_apk.html",
+  "scope": "/Crosingueross/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#527b55",
+  "background_color": "#f0f3e8"
+}
